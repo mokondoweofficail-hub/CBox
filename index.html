@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ny">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBox | Malo Anu a Ma Filimu</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root { --primary: #39B54A; --dark-bg: #0a0a0a; --card-bg: #161616; }
+        body { background-color: var(--dark-bg); color: white; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+        
+        header { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #111; border-bottom: 1px solid #222; sticky; top: 0; z-index: 100; }
+        .logo { font-size: 28px; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+        
+        .wallet-card { background: var(--card-bg); border: 1px solid var(--primary); padding: 10px 15px; border-radius: 12px; text-align: right; }
+        .balance-label { font-size: 12px; color: #888; text-transform: uppercase; }
+        .balance-amount { font-size: 20px; font-weight: bold; color: var(--primary); }
+
+        .container { padding: 20px; max-width: 1200px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+
+        .movie-card { background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid #222; transition: 0.3s; }
+        .movie-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .movie-card img { width: 100%; height: 230px; object-fit: cover; }
+        .movie-info { padding: 12px; }
+        .movie-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        
+        .buy-btn { background: var(--primary); color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .buy-btn:active { opacity: 0.8; }
+        
+        .fund-link { color: #0070f3; font-size: 12px; text-decoration: none; display: block; margin-top: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CBox</div>
+    <div class="wallet-card">
+        <div class="balance-label">Wallet Balance</div>
+        <div class="balance-amount" id="balance">K0.00</div>
+        <span class="fund-link" onclick="fundWallet()">+ Onjezera Ndalama</span>
+    </div>
+</header>
+
+<div class="container">
+    <h2 id="welcome-msg">Ma Filimu Atsopano</h2>
+    <div class="grid" id="movie-list">
+        <p>Mukudikhira...</p>
+    </div>
+</div>
+
+<script>
+    // 1. KULUMIKIZA SUPABASE (Ikani Keys Zanu Pano)
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_KEY = 'YOUR_ANON_KEY';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // 2. KUTUNGA MA FILM KUCHOKERA MU DATABASE
+    async function getMovies() {
+        const { data, error } = await supabase.from('films').select('*');
+        if (error) console.error(error);
+        else renderMovies(data);
+    }
+
+    function renderMovies(movies) {
+        const list = document.getElementById('movie-list');
+        list.innerHTML = '';
+        movies.forEach(movie => {
+            list.innerHTML += `
+                <div class="movie-card">
+                    <img src="${movie.poster_url}" alt="Poster">
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <button class="buy-btn" onclick="handleBuy('${movie.id}', ${movie.price})">Gula K${movie.price}</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    async function handleBuy(filmId, price) {
+        // Logic yoti: Check Balance -> Deduct -> Show Download
+        alert("Pofuna kugula, tikhazikitsa auth posachedwa!");
+    }
+
+    function fundWallet() {
+        alert("PayChangu Webhook ikukonzedwa!");
+    }
+
+    // Yambitsani website
+    getMovies();
+</script>
+
+</body>
+</html>
